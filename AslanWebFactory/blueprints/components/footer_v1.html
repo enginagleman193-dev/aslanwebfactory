@@ -1,0 +1,33 @@
+<footer id="iletisim">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>{{ company_name }}</h3>
+            <p>Güvenilir taşımacılığın adresi.</p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Hızlı Menü</h3>
+            <ul>
+                <li><a href="index.html">Anasayfa</a></li>
+                <li><a href="#hizmetler">Hizmetler</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Bize Ulaşın</h3>
+            <p>📍 {{ address }}</p>
+            <p>📞 <a href="tel:{{ phone }}">{{ phone }}</a></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 {{ company_name }}. Tüm Hakları Saklıdır.</p>
+        
+        {% if features.aslan_medya_signature %}
+        <div class="developer-signature">
+            <p>Web Tasarım: <a href="https://wa.me/905xxxxxxxxx" target="_blank">Aslan Medya</a></p>
+        </div>
+        {% endif %}
+    </div>
+</footer>

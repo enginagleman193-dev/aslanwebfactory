@@ -1,0 +1,80 @@
+<section class="faq-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Sıkça Sorulan Sorular</h2>
+            <p>Taşınma süreci hakkında merak ettikleriniz.</p>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">Nakliyat sigortası yapıyor musunuz? <i class="fa-solid fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <p>Evet, tüm taşımacılık hizmetlerimiz sigortalıdır. Eşyalarınız {company} güvencesi altındadır.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">Fiyatlar neye göre belirleniyor? <i class="fa-solid fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <p>Eşya yoğunluğu, kat durumu ve mesafe gibi kriterlere göre en uygun fiyatı sunuyoruz.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">Ambalajlama yapıyor musunuz? <i class="fa-solid fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <p>Evet, mobilya ve beyaz eşyalarınızı özel patpat ambalajlarla sarıp koruma altına alıyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .faq-section { padding: 5rem 5%; background-color: var(--white); }
+    .faq-container { max-width: 800px; margin: 0 auto; }
+    
+    .faq-item { border-bottom: 1px solid var(--border-color); margin-bottom: 10px; }
+    
+    .faq-question {
+        width: 100%;
+        text-align: left;
+        padding: 15px;
+        background: none;
+        border: none;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--text-color);
+        transition: 0.3s;
+    }
+    
+    .faq-question:hover { color: var(--primary-color); }
+    
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        padding: 0 15px;
+    }
+    
+    .faq-answer p { padding-bottom: 15px; color: #666; }
+    
+    /* Aktif Sınıfı (JS ile eklenecek) */
+    .faq-item.active .faq-answer { max-height: 200px; }
+    .faq-item.active .faq-question { color: var(--primary-color); }
+    .faq-item.active i { transform: rotate(180deg); }
+</style>
+
+<script>
+    // Basit Accordion JS
+    document.querySelectorAll('.faq-question').forEach(button => {
+        button.addEventListener('click', () => {
+            const faqItem = button.parentElement;
+            faqItem.classList.toggle('active');
+        });
+    });
+</script>

@@ -1,0 +1,51 @@
+{
+  "project_settings": {
+    "project_name": "Aslan Medya",
+    "output_folder": "mersin_hizan_build",
+    "github_repo": ""
+  },
+  "design": {
+    "primary_color": "#7fc364",
+    "secondary_color": "#1a1a1a",
+    "font_family": "Roboto",
+    "border_radius": "20px",
+    "dark_mode": false,
+    "navbar_type": "v2",
+    "hero_type": "v1",
+    "services_type": "v1",
+    "footer_type": "v2"
+  },
+  "content": {
+    "company_name": "Mersin Hizan Nakliyat",
+    "phone": "0531 841 03 47",
+    "address": "Mezitli, Mersin",
+    "email": "info@mersinhizan.com"
+  },
+  "features": {
+    "show_map": true,
+    "aslan_medya_signature": true
+  },
+  "seo": {
+    "title_suffix": " - Profesyonel Taşımacılık",
+    "description": "Mersin şehir içi ve şehirler arası asansörlü, sigortalı evden eve nakliyat hizmetleri.",
+    "keywords": "mersin nakliyat, evden eve, asansörlü taşıma, ofis taşıma",
+    "google_analytics_id": ""
+  },
+  "social": {
+    "facebook": "https://facebook.com",
+    "instagram": "https://instagram.com",
+    "twitter": "https://twitter.com"
+  },
+  "pages": [
+    {
+      "filename": "hakkimizda",
+      "title": "Hakkımızda",
+      "content": "<h2>Biz Kimiz?</h2><p>{company}, {city} bölgesinin en güvenilir nakliyat firmasıdır. Yıllardır {city} halkına hizmet veriyoruz.</p>"
+    },
+    {
+      "filename": "vizyon-misyon",
+      "title": "Vizyon & Misyon",
+      "content": "<p>Kaliteli hizmet, mutlu müşteri.</p>"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+<section id="hizmetler" class="services-v2-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Hizmetlerimiz</h2>
+            <p>Sizlere sunduğumuz profesyonel taşımacılık çözümleri.</p>
+        </div>
+
+        <div class="services-list-container">
+            
+            <div class="service-row">
+                <div class="service-icon-box">
+                    <span>🚛</span> </div>
+                <div class="service-content">
+                    <h3>Evden Eve Nakliyat</h3>
+                    <p>Eşyalarınızı en hassas şekilde paketliyor, asansörlü sistemlerimizle güvenle taşıyoruz. Sigortalı taşımacılık ile kafanız rahat olsun.</p>
+                    <a href="#iletisim" class="btn-text">Detaylı Bilgi &rarr;</a>
+                </div>
+            </div>
+
+            <div class="service-row">
+                <div class="service-icon-box">
+                    <span>🏢</span>
+                </div>
+                <div class="service-content">
+                    <h3>Ofis ve İşyeri Taşıma</h3>
+                    <p>İş kaybı yaşamamanız için ofisinizi planlı ve hızlı bir şekilde taşıyoruz. Dosyalarınız ve mobilyalarınız karışmadan yeni yerinize geçer.</p>
+                    <a href="#iletisim" class="btn-text">Detaylı Bilgi &rarr;</a>
+                </div>
+            </div>
+
+            <div class="service-row">
+                <div class="service-icon-box">
+                    <span>🏗️</span>
+                </div>
+                <div class="service-content">
+                    <h3>Asansörlü Taşımacılık</h3>
+                    <p>Yüksek katlara taşınmak artık sorun değil. Mobil asansörlerimizle eşyalarınız bina içine değmeden, çizilmeden taşınır.</p>
+                    <a href="#iletisim" class="btn-text">Detaylı Bilgi &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    /* BU BİLEŞENE ÖZEL CSS */
+    .services-v2-section {
+        padding: 5rem 5%;
+        background-color: var(--white);
+    }
+    
+    .services-list-container {
+        max-width: 900px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .service-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 30px;
+        background: var(--light-bg);
+        border-radius: 12px;
+        transition: 0.3s;
+        border-left: 5px solid transparent;
+    }
+
+    .service-row:hover {
+        transform: translateX(10px);
+        background: #fff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border-left-color: var(--primary-color);
+    }
+
+    .service-icon-box {
+        background: var(--primary-color);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        flex-shrink: 0;
+    }
+
+    .service-content h3 {
+        margin-bottom: 10px;
+        font-size: 1.4rem;
+        color: var(--secondary-color);
+    }
+
+    .btn-text {
+        display: inline-block;
+        margin-top: 10px;
+        color: var(--primary-color);
+        font-weight: bold;
+        font-size: 0.9rem;
+    }
+
+    /* Mobilde Alt Alta */
+    @media (max-width: 600px) {
+        .service-row {
+            flex-direction: column;
+            text-align: center;
+            align-items: center;
+        }
+    }
+</style>

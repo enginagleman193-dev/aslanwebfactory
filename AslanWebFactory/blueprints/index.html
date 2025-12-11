@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    {% include 'components/hero_' + hero_type + '.html' %}
+
+    {% include 'components/services_' + services_type + '.html' %}
+
+    {% include 'components/faq.html' %}
+
+    {% include 'components/gallery.html' %}
+    
+{% endblock %} ```
+

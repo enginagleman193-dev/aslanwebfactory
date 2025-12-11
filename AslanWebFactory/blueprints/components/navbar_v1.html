@@ -1,0 +1,21 @@
+<header>
+    <div class="navbar-container">
+        <div class="logo">
+            <a href="index.html">
+                <img src="assets/img/logo.png" alt="{{ company_name }} Logo">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Anasayfa</a></li>
+                
+                {% for page in pages %}
+                <li><a href="{{ page.filename }}.html">{{ page.title }}</a></li>
+                {% endfor %}
+                
+                <li><a href="#iletisim">İletişim</a></li>
+                <li class="cta-item"><a href="tel:{{ phone }}" class="btn">Hemen Ara</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>

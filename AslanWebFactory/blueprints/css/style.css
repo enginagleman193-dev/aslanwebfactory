@@ -1,0 +1,508 @@
+/* =========================================
+   ASLAN MEDYA FACTORY V3 - MASTER STYLESHEET
+   Versiyon: 3.0 (Theme Engine Edition)
+   ========================================= */
+
+/* --- 1. DEĞİŞKENLER VE AYARLAR (ROOT V3) --- */
+:root {
+    /* Python Jinja2 Motoru bu renkleri config.json'dan alıp dolduracak */
+    --primary-color: {{ primary_color }};
+    --secondary-color: {{ secondary_color }};
+    
+    /* Font Ailesi (Google Fonts'tan gelecek) */
+    --font-main: '{{ font_family }}', sans-serif;
+    
+    /* Köşe Yuvarlaklığı (Radius) */
+    --radius: {{ border_radius }};
+
+    /* --- THEME ENGINE: DARK MODE / LIGHT MODE --- */
+    {% if dark_mode %}
+    /* KARANLIK MOD (Dark Mode) Renkleri */
+    --text-color: #f0f0f0;       /* Beyazımsı Metin */
+    --light-bg: #121212;         /* Çok Koyu Gri (Arka Plan) */
+    --white: #1e1e1e;            /* Koyu Gri (Kutu İçi) */
+    --border-color: #333333;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.5); /* Gölgeler daha koyu */
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.6);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.7);
+    {% else %}
+    /* AYDINLIK MOD (Light Mode) Renkleri */
+    --text-color: #333333;       /* Koyu Metin */
+    --light-bg: #f4f6f8;         /* Açık Gri (Arka Plan) */
+    --white: #ffffff;            /* Beyaz (Kutu İçi) */
+    --border-color: #e1e1e1;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+    {% endif %}
+    
+    /* Sabit Geçiş Efekti */
+    --transition: all 0.3s ease;
+}
+
+/* --- 2. SIFIRLAMA VE TEMEL AYARLAR (RESET) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main); /* Font artık değişken */
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white); /* Dark Mode'da siyah olur */
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* --- 3. ORTAK BİLEŞENLER (UI KIT) --- */
+
+/* Buton Stili */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: #ffffff; /* Buton içi yazı hep beyaz kalsın */
+    border-radius: var(--radius); /* Dinamik Radius */
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Bölüm Başlıkları */
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: var(--text-color); /* Dark mode uyumlu */
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--primary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.section-title p {
+    color: var(--text-color);
+    opacity: 0.8;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- 4. NAVBAR V1 (KLASİK MENÜ) --- */
+.navbar-v1 {
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-v1 .navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- 5. NAVBAR V2 (HAMBURGER MENÜ) --- */
+.navbar-v2 {
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-v2 .navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* Logo Ayarları */
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+.logo .text-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+/* Masaüstü Menü Linkleri */
+.nav-links-v2 ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links-v2 a {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--text-color);
+    position: relative;
+}
+
+.nav-links-v2 a:hover {
+    color: var(--primary-color);
+}
+
+.nav-links-v2 a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s;
+}
+
+.nav-links-v2 a:hover::after {
+    width: 100%;
+}
+
+.nav-links-v2 .btn::after {
+    display: none;
+}
+
+/* --- MOBİL MENÜ MANTIĞI (Responsive) --- */
+.nav-toggle { display: none; } 
+.nav-toggle-label { display: none; cursor: pointer; z-index: 1001; }
+
+@media (max-width: 768px) {
+    .nav-toggle-label {
+        display: block;
+        padding: 10px;
+    }
+
+    /* Hamburger Çizgileri - Renk dinamik olsun */
+    .nav-toggle-label span,
+    .nav-toggle-label span::before,
+    .nav-toggle-label span::after {
+        display: block;
+        background: var(--text-color); /* Dark mode uyumlu */
+        height: 3px;
+        width: 28px;
+        border-radius: 2px;
+        position: relative;
+        transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+
+    .nav-toggle-label span::before,
+    .nav-toggle-label span::after {
+        content: '';
+        position: absolute;
+    }
+
+    .nav-toggle-label span::before { bottom: 9px; }
+    .nav-toggle-label span::after { top: 9px; }
+
+    .nav-links-v2 {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        padding: 0;
+        box-shadow: var(--shadow-lg);
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.4s ease-in-out;
+    }
+
+    .nav-links-v2 ul {
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+    }
+
+    .nav-links-v2 li {
+        width: 100%;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-links-v2 a {
+        display: block;
+        padding: 15px 20px;
+        width: 100%;
+        text-align: center;
+        font-size: 1.1rem;
+        color: var(--text-color);
+    }
+    
+    .nav-links-v2 a::after { display: none; }
+    
+    .nav-links-v2 .btn {
+        border-radius: 0;
+        background-color: var(--primary-color);
+        color: white;
+        margin: 0;
+    }
+
+    .nav-toggle:checked ~ .nav-links-v2 {
+        transform: scaleY(1);
+    }
+
+    .nav-toggle:checked ~ .nav-toggle-label span {
+        background: transparent;
+    }
+
+    .nav-toggle:checked ~ .nav-toggle-label span::before {
+        bottom: 0;
+        transform: rotate(45deg);
+        background: var(--primary-color);
+    }
+
+    .nav-toggle:checked ~ .nav-toggle-label span::after {
+        top: 0;
+        transform: rotate(-45deg);
+        background: var(--primary-color);
+    }
+}
+
+/* --- 6. HERO BÖLÜMÜ --- */
+.hero {
+    height: 75vh;
+    min-height: 500px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff; /* Hero yazıları hep beyaz kalsın */
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.4));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 20px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero p { font-size: 1rem; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 7. HİZMETLER BÖLÜMÜ --- */
+.services {
+    padding: 5rem 5%;
+    background-color: var(--light-bg); /* Dark mode'da koyu olur */
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 3rem 2rem;
+    border-radius: var(--radius); /* Dinamik Radius */
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: var(--transition);
+    border-bottom: 4px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-bottom-color: var(--primary-color);
+}
+
+.service-card h3 {
+    margin: 1.5rem 0 1rem;
+    font-size: 1.5rem;
+    color: var(--text-color);
+}
+
+.service-card p {
+    color: var(--text-color);
+    opacity: 0.8;
+    font-size: 1rem;
+}
+
+/* --- 8. FOOTER --- */
+footer {
+    background-color: var(--secondary-color);
+    color: #e0e0e0;
+    padding: 4rem 5% 1rem;
+    font-size: 0.95rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section h3 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-section ul li a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.developer-signature a {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* --- 9. WHATSAPP BUTONU --- */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) rotate(10deg);
+    background-color: #20b85c;
+}
+
+.whatsapp-float img {
+    width: 35px;
+    height: 35px;
+}
+
+@media (max-width: 768px) {
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
